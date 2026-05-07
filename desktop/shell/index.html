@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fish Exchange Desktop</title>
+    <style>
+      :root {
+        --page: #0f1014;
+        --panel: #1a1d23;
+        --line: #32353d;
+        --text: #e8e6e1;
+        --muted: #8a8b8e;
+        --teal: #14b8a6;
+        --amber: #f59e0b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background: var(--page);
+        color: var(--text);
+        font-family: "Inter", "Noto Sans SC", "PingFang SC", sans-serif;
+      }
+
+      .panel {
+        width: 100%;
+        height: 100%;
+        background: var(--panel);
+        border: 1px solid rgba(50, 53, 61, 0.5);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .box {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: #24272e;
+        padding: 18px 16px;
+      }
+
+      .kicker,
+      .hint {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .kicker {
+        font-family: "Menlo", "IBM Plex Mono", "SFMono-Regular", monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      h1 {
+        margin: 8px 0 6px;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .status {
+        margin: 0;
+        color: var(--amber);
+        font-family: "Menlo", "IBM Plex Mono", "SFMono-Regular", monospace;
+        font-size: 11px;
+      }
+
+      .hint {
+        margin-top: 14px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .bar {
+        margin-top: 16px;
+        width: 100%;
+        height: 3px;
+        background: var(--line);
+        overflow: hidden;
+      }
+
+      .bar::after {
+        content: "";
+        display: block;
+        width: 38%;
+        height: 100%;
+        background: var(--teal);
+        animation: slide 1.2s linear infinite;
+      }
+
+      @keyframes slide {
+        0% {
+          transform: translateX(-100%);
+        }
+
+        100% {
+          transform: translateX(280%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="panel">
+      <section class="box">
+        <p class="kicker">Fish Exchange Desktop</p>
+        <h1>正在连接本地交易台</h1>
+        <p class="status" id="status-text">BOOTSTRAP</p>
+        <p class="hint" id="hint-text">准备启动 Fish Exchange runtime，并切换到 compact 小窗。</p>
+        <div class="bar" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fish Exchange</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="viewport">
+      <main class="terminal" id="terminal-root" aria-label="Fish Exchange terminal">
+        <section class="strip strip-top">
+          <div class="strip-cluster strip-market">
+            <span class="strip-label">态势</span>
+            <span class="strip-value strip-value-warn" id="regime-text">VOLATILE</span>
+            <span class="strip-separator">|</span>
+            <span class="strip-label">源</span>
+            <span class="mono">Codex</span>
+          </div>
+          <div class="strip-cluster strip-sync">
+            <div class="sync-age">
+              <span class="strip-label">同步</span>
+              <span class="mono" id="last-sync-age">3s</span>
+            </div>
+            <button id="auto-sync-toggle" class="toggle is-on" type="button" aria-label="自动同步">
+              <span class="toggle-thumb"></span>
+            </button>
+            <button id="sync-button" class="sync-button" type="button">SYNC</button>
+            <button id="view-toggle" class="sync-button view-button" type="button">FULL</button>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <section class="compact-market" id="compact-market" aria-label="Compact market overview">
+          <p class="compact-market-line compact-market-line-primary mono" id="compact-market-primary">L 0 · V 0 · I 0 · M 0</p>
+          <p class="compact-market-line compact-market-line-secondary mono" id="compact-market-secondary">0 tickets · DISC 70 · LOCAL</p>
+        </section>
+
+        <section class="terminal-header">
+          <div>
+            <h1>Fish Exchange</h1>
+            <p class="time mono" id="current-time">23:34:00</p>
+          </div>
+          <div class="session-block">
+            <p class="session-label">Codex</p>
+            <p class="session-value mono" id="session-value">BOUND</p>
+            <p class="session-hint" id="session-hint">等待当前线程同步</p>
+          </div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Market metrics">
+          <article class="metric metric-border-right">
+            <p class="metric-label">Liquidity</p>
+            <p class="metric-value metric-teal mono" id="metric-liquidity">857.59</p>
+            <p class="metric-sub mono" id="metric-tickets">188 tickets</p>
+          </article>
+          <article class="metric">
+            <p class="metric-label">Volatility</p>
+            <p class="metric-value metric-amber mono" id="metric-volatility">29.3%</p>
+          </article>
+          <article class="metric metric-border-top metric-border-right">
+            <p class="metric-label">Interrupt Risk</p>
+            <p class="metric-value metric-red mono" id="metric-interrupt">0.48</p>
+          </article>
+          <article class="metric metric-border-top">
+            <p class="metric-label">Mint Rate</p>
+            <p class="metric-value mono" id="metric-mint-rate">10.3</p>
+            <p class="metric-sub mono">per min</p>
+          </article>
+        </section>
+
+        <section class="panel" aria-label="Thread board">
+          <header class="strip strip-section">
+            <span class="strip-label">Thread Board</span>
+            <div class="strip-actions">
+              <span class="strip-count mono" id="thread-summary">0 市场</span>
+              <button class="mini-button" id="add-current-button" type="button">ADD CUR</button>
+            </div>
+          </header>
+          <div class="thread-list" id="thread-list"></div>
+        </section>
+
+        <section class="panel" id="strategy-panel">
+          <header class="strip strip-section strip-section-muted">
+            <span class="strip-label">Strategy Desk</span>
+          </header>
+          <div class="strategy-body">
+            <p class="strategy-text">
+              <span class="strategy-prefix mono">台面建议:</span>
+              <span id="strategy-text">做多 ASYNC/WAIT 至 0.0015，对冲 API 等待风险。数据库迁移已结算，流动性释放。监控前端重构波动。</span>
+            </p>
+            <p class="strategy-explain" id="strategy-explain" hidden></p>
+            <div class="strategy-grid" id="strategy-grid" aria-label="Strategy guidance"></div>
+            <div class="strategy-actions" id="strategy-actions" aria-label="Strategy actions"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-finder" id="finder-panel" aria-label="Thread finder">
+          <header class="strip strip-section strip-section-muted">
+            <span class="strip-label">Thread Finder</span>
+            <span class="strip-count mono" id="finder-summary">LOCATE</span>
+          </header>
+          <div class="finder-toolbar">
+            <input
+              class="finder-input mono"
+              id="thread-search-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="搜索标题 / 粘贴 thread id"
+            />
+          </div>
+          <div class="recent-list" id="recent-list"></div>
+        </section>
+
+        <section class="panel" id="positions-panel">
+          <header class="strip strip-section">
+            <span class="strip-label">Positions</span>
+            <div class="strip-actions">
+              <span class="strip-count mono" id="positions-summary">2 OPEN</span>
+              <div class="position-view-toggle mono" id="positions-view-toggle" aria-label="Positions view">
+                <button class="position-view-button is-active" type="button" data-view="book">BOOK</button>
+                <button class="position-view-button" type="button" data-view="log">LOG</button>
+              </div>
+            </div>
+          </header>
+          <div class="positions" id="positions"></div>
+        </section>
+
+        <footer class="ticker">
+          <div class="ticker-track mono" id="ticker-track"></div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

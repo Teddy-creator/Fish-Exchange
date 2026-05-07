@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Fish Exchange",
+  "version": "0.1.0",
+  "identifier": "com.cloud.fishexchange",
+  "build": {
+    "frontendDist": "../shell"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Fish Exchange",
+        "width": 440,
+        "height": 520,
+        "minWidth": 440,
+        "minHeight": 438,
+        "maxWidth": 440,
+        "resizable": true,
+        "alwaysOnTop": true,
+        "center": true,
+        "url": "index.html"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}

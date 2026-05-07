@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fish Exchange"
+  short_description: "Turns parallel Codex agents into a live fish-ticket market."
+  default_prompt: "Use $Fish Exchange to open the live dashboard, register my active Codex agents, and give me the current market regime plus fishy trading suggestions."
